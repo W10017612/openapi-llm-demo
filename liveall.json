@@ -1,0 +1,2475 @@
+{
+  "components": {
+    "schemas": {
+      "ChangeableScheduleResponse": {
+        "properties": {
+          "toStudyDate": {
+            "minLength": 1,
+            "type": "string",
+            "description": "변경 가능한 학습일자 - YYYY년 MM월 DD일 (N요일)",
+            "example": "2025년 11월 20일 (목요일)"
+          },
+          "note": {
+            "minLength": 1,
+            "type": "string",
+            "description": "수업 시간",
+            "example": "17:00 ~ 17:30"
+          },
+          "classroomSeq": {
+            "type": "number",
+            "description": "변경 가능한 classroomSeq",
+            "example": 209796
+          },
+          "toScheduleDate": {
+            "minLength": 1,
+            "type": "string",
+            "description": "변경 가능한 스케줄 날짜 - YYYYMMDD",
+            "example": "20251120"
+          },
+          "toDate": {
+            "minLength": 1,
+            "type": "string",
+            "description": "월/일",
+            "example": "11/20"
+          },
+          "dayName": {
+            "minLength": 1,
+            "type": "string",
+            "description": "요일명",
+            "example": "목요일"
+          },
+          "dayCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "요일 코드",
+            "example": "DAY5"
+          },
+          "timetableCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "시간표 코드",
+            "example": "T001"
+          }
+        },
+        "type": "object",
+        "required": [
+          "toStudyDate",
+          "note",
+          "classroomSeq",
+          "toScheduleDate",
+          "toDate",
+          "dayName",
+          "dayCode",
+          "timetableCode"
+        ]
+      },
+      "KakaoAccount": {
+        "properties": {
+          "name_needs_agreement": {
+            "type": "boolean",
+            "description": "이름 제공 동의 여부",
+            "example": true
+          },
+          "name": {
+            "type": "string",
+            "description": "사용자 이름",
+            "example": "홍길동"
+          },
+          "has_email": {
+            "type": "boolean",
+            "description": "이메일 여부",
+            "example": true
+          },
+          "email_needs_agreement": {
+            "type": "boolean",
+            "description": "이메일 제공 동의 여부",
+            "example": true
+          },
+          "is_email_valid": {
+            "type": "boolean",
+            "description": "이메일 유효 여부",
+            "example": true
+          },
+          "is_email_verified": {
+            "type": "boolean",
+            "description": "이메일 유효 여부",
+            "example": true
+          },
+          "has_phone_number": {
+            "type": "boolean",
+            "description": "전화번호 여부",
+            "example": true
+          },
+          "phone_number_needs_agreement": {
+            "type": "boolean",
+            "description": "전화번호 제공 동의 여부",
+            "example": true
+          },
+          "has_birthyear": {
+            "type": "boolean",
+            "description": "생일 여부",
+            "example": true
+          },
+          "birthyear_needs_agreement": {
+            "type": "boolean",
+            "description": "생년 제공 동의 여부",
+            "example": true
+          },
+          "birthyear": {
+            "type": "string",
+            "description": "생년",
+            "example": "1990"
+          },
+          "has_birthday": {
+            "type": "boolean",
+            "description": "생일 여부",
+            "example": true
+          },
+          "birthday_needs_agreement": {
+            "type": "boolean",
+            "description": "생일 제공 동의 여부",
+            "example": true
+          },
+          "birthday": {
+            "type": "string",
+            "description": "생일",
+            "example": "0531"
+          },
+          "birthday_type": {
+            "type": "string",
+            "description": "생일 타입",
+            "example": "SOLAR"
+          },
+          "is_leap_month": {
+            "type": "boolean",
+            "description": "윤달 여부"
+          },
+          "has_gender": {
+            "type": "boolean",
+            "description": "성별 여부"
+          },
+          "gender_needs_agreement": {
+            "type": "boolean",
+            "description": "성별 제공 동의 여부"
+          },
+          "gender": {
+            "type": "string",
+            "description": "성별"
+          },
+          "has_ci": {
+            "type": "boolean",
+            "description": "ci 여부",
+            "example": true
+          },
+          "ci_needs_agreement": {
+            "type": "boolean",
+            "description": "ci 제공 동의 여부",
+            "example": true
+          },
+          "ci": {
+            "type": "string",
+            "description": "ci",
+            "example": true
+          },
+          "ci_authenticated_at": {
+            "type": "string",
+            "description": "ci 인증 시각",
+            "example": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "name_needs_agreement",
+          "name",
+          "has_email",
+          "email_needs_agreement",
+          "is_email_valid",
+          "is_email_verified",
+          "has_phone_number",
+          "phone_number_needs_agreement",
+          "has_birthyear",
+          "birthyear_needs_agreement",
+          "birthyear",
+          "has_birthday",
+          "birthday_needs_agreement",
+          "birthday",
+          "birthday_type",
+          "is_leap_month",
+          "has_gender",
+          "gender_needs_agreement",
+          "gender",
+          "has_ci",
+          "ci_needs_agreement",
+          "ci",
+          "ci_authenticated_at"
+        ]
+      },
+      "Profile": {
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "카카오 id"
+          },
+          "connected_at": {
+            "type": "string",
+            "description": "연결 시각"
+          },
+          "synched_at": {
+            "type": "string",
+            "description": "동기화 시각"
+          },
+          "kakao_account": {
+            "$ref": "#/components/schemas/KakaoAccount",
+            "description": "카카오 계정 정보",
+            "type": "object"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "connected_at",
+          "synched_at",
+          "kakao_account"
+        ]
+      },
+      "KakaoRequest": {
+        "properties": {
+          "profile": {
+            "$ref": "#/components/schemas/Profile",
+            "description": "프로필 정보",
+            "type": "object"
+          },
+          "referralCode": {
+            "description": "라이브올 추천인 코드"
+          },
+          "clickKey": {
+            "description": "클릭키 정보 (추후 제거 예정)"
+          },
+          "allianceCode": {
+            "description": "공공기업 기관 코드"
+          }
+        },
+        "type": "object",
+        "required": [
+          "profile"
+        ]
+      },
+      "AdminCalendarMonthlyRequest": {
+        "properties": {
+          "start_dt": {
+            "type": "string",
+            "description": "시작일시 (YYYYMMDD or YYYYMMDDHHmm)",
+            "example": "20250101"
+          },
+          "end_dt": {
+            "type": "string",
+            "description": "종료일시 (YYYYMMDD or YYYYMMDDHHmm)",
+            "example": "20250131"
+          }
+        },
+        "type": "object"
+      },
+      "CalendarWeeklyRequest": {
+        "properties": {
+          "user_seq": {
+            "type": "string",
+            "description": "사용자 시퀀스 (쿼리스트링)",
+            "example": "12345"
+          },
+          "start_dt": {
+            "type": "string",
+            "description": "시작 날짜/시간 (YYYYMMDD or YYYYMMDDHHmm)",
+            "example": "20250101"
+          },
+          "end_dt": {
+            "type": "string",
+            "description": "종료 날짜/시간 (YYYYMMDD or YYYYMMDDHHmm)",
+            "example": "20250107"
+          },
+          "page_per_count": {
+            "type": "string",
+            "description": "페이지당 개수",
+            "example": "10"
+          },
+          "current_page": {
+            "type": "string",
+            "description": "현재 페이지",
+            "example": "1"
+          }
+        },
+        "type": "object"
+      },
+      "CalendarMonthlyRequest": {
+        "properties": {
+          "query_month": {
+            "type": "string",
+            "description": "쿼리로 전달하는 년월(YYYYMM)",
+            "example": "202501"
+          },
+          "user_seq": {
+            "type": "string",
+            "description": "사용자 시퀀스",
+            "example": "12345"
+          },
+          "page_per_count": {
+            "type": "string",
+            "description": "페이지당 개수",
+            "example": "10"
+          },
+          "current_page": {
+            "type": "string",
+            "description": "현재 페이지",
+            "example": "1"
+          }
+        },
+        "type": "object"
+      },
+      "SmartAllMemberShipInfoResponse": {
+        "properties": {
+          "customerNumber": {
+            "minLength": 1,
+            "type": "string",
+            "description": "고객번호",
+            "example": "0027402309",
+            "default": "0027402309"
+          },
+          "contractName": {
+            "minLength": 1,
+            "type": "string",
+            "description": "계약명",
+            "example": "슈퍼플래티넘36",
+            "default": "슈퍼플래티넘36"
+          },
+          "deviceName": {
+            "minLength": 1,
+            "type": "string",
+            "description": "패드명",
+            "example": "T500",
+            "default": "T500"
+          },
+          "childName": {
+            "minLength": 1,
+            "type": "string",
+            "description": "학습자명",
+            "example": "김첫째",
+            "default": "김첫째"
+          },
+          "originalContractNumber": {
+            "minLength": 1,
+            "type": "string",
+            "description": "계약번호",
+            "example": "1002294224",
+            "default": "1002294224"
+          },
+          "childCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "자녀번호",
+            "example": "0051424814",
+            "default": "0051424814"
+          },
+          "gradeCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "학년코드",
+            "example": "14",
+            "default": "14"
+          },
+          "gradeCodeName": {
+            "minLength": 1,
+            "type": "string",
+            "description": "학년코드명",
+            "example": "초등4학년",
+            "default": "초등4학년"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customerNumber",
+          "contractName",
+          "deviceName",
+          "childName",
+          "originalContractNumber",
+          "childCode",
+          "gradeCode",
+          "gradeCodeName"
+        ]
+      },
+      "ClassApplyRequest": {
+        "properties": {
+          "joinClassroomSeq": {
+            "minLength": 1,
+            "type": "string",
+            "description": "선택한 joinClassroomSeq",
+            "example": 1234
+          },
+          "selectedLepContractNumber": {
+            "minLength": 1,
+            "type": "string",
+            "description": "선택한 LEP 계약번호",
+            "example": "3018175786"
+          }
+        },
+        "type": "object",
+        "required": [
+          "joinClassroomSeq",
+          "selectedLepContractNumber"
+        ]
+      },
+      "ApplicantInfo": {
+        "properties": {
+          "applicant_name": {
+            "type": "string",
+            "description": "신청자 이름",
+            "example": "홍길동"
+          },
+          "applicant_mobile_no": {
+            "type": "string",
+            "description": "신청자 휴대폰 번호",
+            "example": "010-1234-5678"
+          },
+          "applicant_landline_no": {
+            "type": "string",
+            "description": "신청자 유선전화 번호",
+            "example": "02-1234-5678"
+          },
+          "applicant_email": {
+            "type": "string",
+            "description": "신청자 이메일",
+            "example": "hong@example.com"
+          }
+        },
+        "type": "object",
+        "required": [
+          "applicant_name",
+          "applicant_mobile_no",
+          "applicant_landline_no",
+          "applicant_email"
+        ]
+      },
+      "ContractInfo": {
+        "properties": {
+          "customerNumber": {
+            "type": "string",
+            "description": "고객 번호",
+            "example": "1234567890"
+          },
+          "customerName": {
+            "type": "string",
+            "description": "고객명",
+            "example": "홍길동"
+          },
+          "contractNumber": {
+            "type": "string",
+            "description": "계약 번호",
+            "example": "CON123456"
+          },
+          "contractName": {
+            "type": "string",
+            "description": "계약명",
+            "example": "미래교육 패키지"
+          },
+          "childCode": {
+            "type": "string",
+            "description": "자녀 코드",
+            "example": "CHILD001"
+          },
+          "childName": {
+            "type": "string",
+            "description": "자녀명",
+            "example": "홍길동"
+          },
+          "teacherName": {
+            "type": "string",
+            "description": "담당 교사명",
+            "example": "김선생"
+          },
+          "contractStart": {
+            "type": "string",
+            "description": "계약 시작일",
+            "example": "2024-01-01"
+          },
+          "contractEnd": {
+            "type": "string",
+            "description": "계약 종료일",
+            "example": "2024-12-31"
+          },
+          "contractType": {
+            "type": "string",
+            "description": "계약 타입",
+            "example": "PREMIUM"
+          },
+          "overdueYn": {
+            "type": "string",
+            "description": "연체 여부",
+            "example": "N"
+          },
+          "point": {
+            "type": "number",
+            "description": "포인트",
+            "example": 1000
+          },
+          "mileage": {
+            "type": "number",
+            "description": "마일리지",
+            "example": 500
+          },
+          "contractSite": {
+            "type": "string",
+            "description": "계약 사이트",
+            "example": "MIRAE"
+          },
+          "originalContractNumber": {
+            "type": "string",
+            "description": "원본 계약 번호",
+            "example": "ORIG123456"
+          },
+          "deviceName": {
+            "type": "string",
+            "description": "기기명",
+            "example": "태블릿"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customerNumber",
+          "customerName",
+          "contractNumber",
+          "contractName",
+          "childCode",
+          "childName",
+          "teacherName",
+          "contractStart",
+          "contractEnd",
+          "contractType",
+          "overdueYn",
+          "point",
+          "mileage",
+          "contractSite",
+          "originalContractNumber",
+          "deviceName"
+        ]
+      },
+      "SuperpotInfo": {
+        "properties": {
+          "firstStudyDate": {
+            "type": "string",
+            "description": "첫 학습일",
+            "example": "2024-01-01T00:00:00.000Z"
+          },
+          "startLevelCode": {
+            "type": "string",
+            "description": "시작 레벨 코드",
+            "example": "범블비"
+          },
+          "startStageCode": {
+            "type": "string",
+            "description": "시작 스테이지 코드",
+            "example": "1"
+          },
+          "endLevelCode": {
+            "type": "string",
+            "description": "종료 레벨 코드",
+            "example": "채티캣"
+          },
+          "endStageCode": {
+            "type": "string",
+            "description": "종료 스테이지 코드",
+            "example": "6"
+          },
+          "gradeUpDate": {
+            "type": "string",
+            "description": "레벨 업 일자",
+            "example": "2024-06-01T00:00:00.000Z"
+          }
+        },
+        "type": "object",
+        "required": [
+          "firstStudyDate",
+          "startLevelCode",
+          "startStageCode",
+          "endLevelCode",
+          "endStageCode",
+          "gradeUpDate"
+        ]
+      },
+      "UserInfo": {
+        "properties": {
+          "user_seq": {
+            "type": "number",
+            "description": "사용자 시퀀스",
+            "example": 1
+          },
+          "member_seq": {
+            "type": "number",
+            "description": "회원 시퀀스",
+            "example": 123
+          },
+          "user_name": {
+            "type": "string",
+            "description": "사용자명",
+            "example": "홍길동"
+          },
+          "birth_date": {
+            "type": "string",
+            "description": "생년월일",
+            "example": "2010-05-15"
+          },
+          "gender": {
+            "type": "number",
+            "description": "성별 (0: 없음, 1: 여자, 2: 남자)",
+            "example": 1
+          },
+          "relation": {
+            "type": "number",
+            "description": "관계 (0: 본인, 1: 엄마, 2: 아빠, 3: 기타)",
+            "example": 0
+          },
+          "grade": {
+            "type": "string",
+            "description": "학년",
+            "example": "초등3학년"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_seq",
+          "member_seq",
+          "user_name",
+          "birth_date",
+          "gender",
+          "relation",
+          "grade"
+        ]
+      },
+      "DeliveryInfo": {
+        "properties": {
+          "delivery_seq": {
+            "type": "number",
+            "description": "배송지 시퀀스",
+            "example": 1
+          },
+          "receiver_name": {
+            "type": "string",
+            "description": "받는 사람 이름",
+            "example": "홍길동"
+          },
+          "receiver_phone": {
+            "type": "string",
+            "description": "받는 사람 전화번호",
+            "example": "010-1234-5678"
+          },
+          "zipcode": {
+            "type": "string",
+            "description": "우편번호",
+            "example": "12345"
+          },
+          "address": {
+            "type": "string",
+            "description": "주소",
+            "example": "서울시 강남구 테헤란로 123"
+          },
+          "address_detail": {
+            "type": "string",
+            "description": "상세주소",
+            "example": "456호"
+          },
+          "delivery_memo": {
+            "type": "string",
+            "description": "배송 요청사항",
+            "example": "부재시 경비실에 맡겨주세요"
+          }
+        },
+        "type": "object",
+        "required": [
+          "delivery_seq",
+          "receiver_name",
+          "receiver_phone",
+          "zipcode",
+          "address",
+          "address_detail",
+          "delivery_memo"
+        ]
+      },
+      "TeacherInfo": {
+        "properties": {
+          "teacher_seq": {
+            "type": "number",
+            "description": "선생님 시퀀스",
+            "example": 1
+          },
+          "teacher_name": {
+            "type": "string",
+            "description": "선생님 이름",
+            "example": "김선생"
+          },
+          "profile_image": {
+            "type": "string",
+            "description": "선생님 프로필 이미지",
+            "example": "https://example.com/profile.jpg"
+          },
+          "teacher_introduction": {
+            "type": "string",
+            "description": "선생님 소개",
+            "example": "10년 경력의 영어 전문 강사입니다."
+          }
+        },
+        "type": "object",
+        "required": [
+          "teacher_seq",
+          "teacher_name",
+          "profile_image",
+          "teacher_introduction"
+        ]
+      },
+      "PointInfo": {
+        "properties": {
+          "current_point": {
+            "type": "number",
+            "description": "현재 포인트",
+            "example": 1500
+          },
+          "available_point": {
+            "type": "number",
+            "description": "사용 가능한 포인트",
+            "example": 1000
+          }
+        },
+        "type": "object",
+        "required": [
+          "current_point",
+          "available_point"
+        ]
+      },
+      "ThumbnailImage": {
+        "properties": {
+          "image_seq": {
+            "type": "number",
+            "description": "이미지 시퀀스",
+            "example": 1
+          },
+          "image_url": {
+            "type": "string",
+            "description": "이미지 URL",
+            "example": "https://example.com/thumbnail.jpg"
+          },
+          "image_description": {
+            "type": "string",
+            "description": "이미지 설명",
+            "example": "수업 썸네일"
+          }
+        },
+        "type": "object",
+        "required": [
+          "image_seq",
+          "image_url",
+          "image_description"
+        ]
+      },
+      "ClassApplyDataResponse": {
+        "properties": {
+          "together_class_seq": {
+            "type": "number",
+            "description": "수업 시퀀스",
+            "example": 123
+          },
+          "together_class_name": {
+            "type": "string",
+            "description": "수업명",
+            "example": "슈퍼팟 잉글리시 초급반"
+          },
+          "together_course_code": {
+            "type": "string",
+            "description": "수업 코드",
+            "example": "CT01"
+          },
+          "class_type": {
+            "type": "number",
+            "description": "수업 타입",
+            "example": 9
+          },
+          "isOneDay": {
+            "type": "boolean",
+            "description": "원데이 수업 여부",
+            "example": false
+          },
+          "isPackage": {
+            "type": "boolean",
+            "description": "패키지 수업 여부",
+            "example": false
+          },
+          "isSubscribe": {
+            "type": "boolean",
+            "description": "구독 수업 여부",
+            "example": false
+          },
+          "isTogether": {
+            "type": "boolean",
+            "description": "투게더 수업 여부",
+            "example": true
+          },
+          "favorite_yn": {
+            "type": "boolean",
+            "description": "즐겨찾기 여부",
+            "example": true
+          },
+          "isTest": {
+            "type": "boolean",
+            "description": "테스트 모드 여부",
+            "example": false
+          },
+          "worksheet_yn": {
+            "type": "boolean",
+            "description": "워크시트 제공 여부",
+            "example": true
+          },
+          "delivery_price": {
+            "type": "number",
+            "description": "배송비",
+            "example": 3000
+          },
+          "class_price": {
+            "type": "number",
+            "description": "수업 가격",
+            "example": 50000
+          },
+          "textbook_delivery_type": {
+            "type": "number",
+            "description": "교재 배송 타입 (0: 없음, 1: 웅진씽크빅, 2: 선생님)",
+            "example": 1
+          },
+          "thumbnail_images": {
+            "items": {
+              "$ref": "#/components/schemas/ThumbnailImage"
+            },
+            "type": "array",
+            "description": "썸네일 이미지 목록"
+          },
+          "options": {
+            "items": {},
+            "type": "array",
+            "description": "수업 옵션 목록 (현재 빈 배열)"
+          },
+          "appendixs": {
+            "items": {},
+            "type": "array",
+            "description": "부가 정보 목록 (현재 빈 배열)"
+          },
+          "users": {
+            "items": {
+              "$ref": "#/components/schemas/UserInfo"
+            },
+            "type": "array",
+            "description": "사용자 정보 목록"
+          },
+          "applicantInfo": {
+            "$ref": "#/components/schemas/ApplicantInfo",
+            "description": "신청자 정보"
+          },
+          "recentDeliveryInfo": {
+            "$ref": "#/components/schemas/DeliveryInfo",
+            "description": "최근 배송지 정보"
+          },
+          "teacherInfo": {
+            "$ref": "#/components/schemas/TeacherInfo",
+            "description": "담당 선생님 정보"
+          },
+          "point": {
+            "$ref": "#/components/schemas/PointInfo",
+            "description": "포인트 정보"
+          },
+          "clubPoint": {
+            "type": "number",
+            "description": "클럽 포인트 정보",
+            "example": 500
+          },
+          "contracts": {
+            "items": {
+              "$ref": "#/components/schemas/ContractInfo"
+            },
+            "type": "array",
+            "description": "계약 정보 목록"
+          },
+          "selectedBookPadInfo": {
+            "$ref": "#/components/schemas/ContractInfo",
+            "description": "선택된 북패드 계약 정보",
+            "nullable": true
+          },
+          "superpotInfo": {
+            "$ref": "#/components/schemas/SuperpotInfo",
+            "description": "슈퍼팟 정보"
+          }
+        },
+        "type": "object",
+        "required": [
+          "together_class_seq",
+          "together_class_name",
+          "together_course_code",
+          "class_type",
+          "isOneDay",
+          "isPackage",
+          "isSubscribe",
+          "isTogether",
+          "favorite_yn",
+          "isTest",
+          "worksheet_yn",
+          "delivery_price",
+          "class_price",
+          "textbook_delivery_type",
+          "thumbnail_images",
+          "options",
+          "appendixs",
+          "users",
+          "applicantInfo",
+          "recentDeliveryInfo",
+          "teacherInfo",
+          "point",
+          "clubPoint",
+          "contracts",
+          "superpotInfo"
+        ]
+      },
+      "SupertpotCourseInfoResponse": {
+        "properties": {
+          "courseType": {
+            "type": "string",
+            "description": "코스 타입",
+            "example": "CT01"
+          },
+          "levelCodes": {
+            "items": {
+              "$ref": "#/components/schemas/LevelCode"
+            },
+            "type": "array",
+            "description": "레벨 코드 목록"
+          },
+          "classCodes": {
+            "items": {
+              "$ref": "#/components/schemas/ClassCode"
+            },
+            "type": "array",
+            "description": "클래스 코드 목록"
+          }
+        },
+        "type": "object",
+        "required": [
+          "courseType",
+          "levelCodes",
+          "classCodes"
+        ]
+      },
+      "LevelCode": {
+        "properties": {
+          "note": {
+            "type": "string",
+            "description": "노트",
+            "example": "BUMBLEBEE"
+          },
+          "levelCode": {
+            "type": "string",
+            "description": "레벨 코드",
+            "example": "BUMBLEBEE"
+          },
+          "levelCodeName": {
+            "type": "string",
+            "description": "레벨 코드명",
+            "example": "범블비"
+          },
+          "courseType": {
+            "type": "string",
+            "description": "코스 타입",
+            "example": "CT01"
+          }
+        },
+        "type": "object",
+        "required": [
+          "note",
+          "levelCode",
+          "levelCodeName",
+          "courseType"
+        ]
+      },
+      "ClassCode": {
+        "properties": {
+          "levelCode": {
+            "type": "string",
+            "description": "레벨 코드",
+            "example": "BUMBLEBEE"
+          },
+          "classCode": {
+            "type": "string",
+            "description": "클래스 코드",
+            "example": "6"
+          },
+          "courseType": {
+            "type": "string",
+            "description": "코스 타입",
+            "example": "CT01"
+          },
+          "progressSeq": {
+            "type": "number",
+            "description": "progressSeq",
+            "example": 1
+          },
+          "courseCode": {
+            "type": "string",
+            "description": "코스 코드",
+            "example": "BUMBLEBEE"
+          },
+          "stageCode": {
+            "type": "string",
+            "description": "스테이지 코드",
+            "example": "6"
+          },
+          "lepProgressCode": {
+            "type": "string",
+            "description": "LEP 진도일련번호",
+            "example": "000000000000573116",
+            "default": "000000000000573116"
+          }
+        },
+        "type": "object",
+        "required": [
+          "levelCode",
+          "classCode",
+          "courseType",
+          "progressSeq",
+          "courseCode",
+          "stageCode",
+          "lepProgressCode"
+        ]
+      },
+      "JoinInfoRequest": {
+        "properties": {
+          "kunnr": {
+            "type": "string"
+          },
+          "classCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "클래스코드",
+            "example": "PHONICS",
+            "default": "PHONICS"
+          },
+          "levelCode": {
+            "type": "string",
+            "description": "레벨코드",
+            "example": "PHONICS1",
+            "default": "PHONICS1"
+          },
+          "stageCode": {
+            "type": "string",
+            "description": "단계코드",
+            "example": "1",
+            "default": "1"
+          },
+          "day": {
+            "maximum": 5,
+            "type": "number",
+            "minimum": 1,
+            "description": "요일 지정, 월: 1 화: 2 수: 3 목: 4 금: 5",
+            "example": "1",
+            "default": "1"
+          }
+        },
+        "type": "object",
+        "required": [
+          "classCode",
+          "levelCode",
+          "stageCode",
+          "day"
+        ]
+      },
+      "JoinInfoResponse": {
+        "properties": {
+          "joinClassroomInfo": {
+            "items": {
+              "$ref": "#/components/schemas/JoinClassroomInfo"
+            },
+            "type": "array",
+            "description": "가입가능한 클래스 정보 리스트"
+          }
+        },
+        "type": "object",
+        "required": [
+          "joinClassroomInfo"
+        ]
+      },
+      "JoinClassroomInfo": {
+        "properties": {
+          "classCode": {
+            "type": "string",
+            "description": "클래스 코드",
+            "example": "PHONICS"
+          },
+          "levelCode": {
+            "type": "string",
+            "description": "레벨 코드",
+            "example": "PHONICS1"
+          },
+          "studyInfo": {
+            "type": "string",
+            "description": "교실 정보",
+            "example": "1교시(17:00 ~ 17:30) (4)"
+          },
+          "joinClassroomSeq": {
+            "type": "string",
+            "description": "joinClassroomSeq",
+            "example": 1234
+          },
+          "dayInfo": {
+            "type": "string",
+            "description": "요일 정보",
+            "example": "DAY2(월요일)"
+          },
+          "firstStudyDate": {
+            "type": "string",
+            "description": "첫 수업일",
+            "example": "20251006"
+          },
+          "stageCode": {
+            "type": "string",
+            "description": "단계 코드",
+            "example": "1"
+          },
+          "capacity": {
+            "type": "number",
+            "description": "정원",
+            "example": 4
+          },
+          "freeCnt": {
+            "type": "number",
+            "description": "잔여 정원",
+            "example": 2
+          }
+        },
+        "type": "object",
+        "required": [
+          "classCode",
+          "levelCode",
+          "studyInfo",
+          "joinClassroomSeq",
+          "dayInfo",
+          "firstStudyDate",
+          "stageCode",
+          "capacity",
+          "freeCnt"
+        ]
+      },
+      "MemberShipInfoResponse": {
+        "properties": {
+          "customerNumber": {
+            "minLength": 1,
+            "type": "string",
+            "description": "고객번호",
+            "example": "0027402309",
+            "default": "0027402309"
+          },
+          "contractName": {
+            "minLength": 1,
+            "type": "string",
+            "description": "계약명",
+            "example": "All콘텐츠36",
+            "default": "All콘텐츠36"
+          },
+          "deviceName": {
+            "minLength": 1,
+            "type": "string",
+            "description": "패드명",
+            "example": "T500",
+            "default": "T500"
+          },
+          "childName": {
+            "minLength": 1,
+            "type": "string",
+            "description": "학습자명",
+            "example": "김첫째",
+            "default": "김첫째"
+          },
+          "originalContractNumber": {
+            "minLength": 1,
+            "type": "string",
+            "description": "계약번호",
+            "example": "1002294224",
+            "default": "1002294224"
+          },
+          "childCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "자녀번호",
+            "example": "0025535907",
+            "default": "0025535907"
+          },
+          "upContractNumber": {
+            "minLength": 1,
+            "type": "string",
+            "description": "상위계약번호",
+            "example": "3002718302",
+            "default": "3002718302"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customerNumber",
+          "contractName",
+          "deviceName",
+          "childName",
+          "originalContractNumber",
+          "childCode",
+          "upContractNumber"
+        ]
+      },
+      "SuperpotPaymentRequest": {
+        "properties": {
+          "imp_uid": {
+            "type": "string",
+            "description": "아임포트 결제 고유번호",
+            "example": "imp_123456789"
+          },
+          "merchant_uid": {
+            "minLength": 1,
+            "type": "string",
+            "description": "OrderNO",
+            "example": "20231012001"
+          }
+        },
+        "type": "object",
+        "required": [
+          "imp_uid",
+          "merchant_uid"
+        ]
+      },
+      "SuperpotCreateOrderRequest": {
+        "properties": {
+          "order_type": {
+            "minLength": 1,
+            "type": "string",
+            "description": "주문유형",
+            "example": 1
+          },
+          "pay_method": {
+            "minLength": 1,
+            "type": "string",
+            "description": "결제수단",
+            "example": "card"
+          },
+          "class_seq": {
+            "minLength": 1,
+            "type": "string",
+            "description": "슈퍼팟 classSeq",
+            "example": 798
+          },
+          "schedule_seq": {
+            "minLength": 1,
+            "type": "string",
+            "description": "슈퍼팟 scheduleSeq",
+            "example": 1
+          },
+          "base_price": {
+            "minLength": 1,
+            "type": "string",
+            "description": "정가",
+            "example": 400
+          },
+          "option_price": {
+            "minLength": 1,
+            "type": "string",
+            "description": "옵션가격",
+            "example": 0
+          },
+          "discount_price": {
+            "minLength": 1,
+            "type": "string",
+            "description": "할인금액",
+            "example": 400
+          },
+          "total_price": {
+            "minLength": 1,
+            "type": "string",
+            "description": "총 결제금액",
+            "example": 400
+          },
+          "use_earned_point": {
+            "minLength": 1,
+            "type": "string",
+            "description": "올머니 사용금액",
+            "example": 0
+          },
+          "use_recharged_point": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "delivery_amount": {
+            "minLength": 1,
+            "type": "string",
+            "description": "배송비",
+            "example": 0
+          },
+          "total_payment_amount": {
+            "minLength": 1,
+            "type": "string",
+            "description": "총 결제금액",
+            "example": 400
+          },
+          "use_bookclub_point": {
+            "minLength": 1,
+            "type": "string",
+            "description": "북클럽 포인트 사용금액",
+            "example": 0
+          },
+          "use_club_mileage": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "use_gm_mileage": {
+            "minLength": 1,
+            "type": "string",
+            "description": "교문 마일리지 사용금액",
+            "example": 0
+          },
+          "use_online_mileage": {
+            "minLength": 1,
+            "type": "string",
+            "description": "온라인 마일리지 사용금액",
+            "example": 0
+          },
+          "use_coupon_price": {
+            "minLength": 1,
+            "type": "string",
+            "description": "쿠폰 사용금액",
+            "example": 0
+          },
+          "coupon_seq": {
+            "type": "number",
+            "description": "쿠폰 seq",
+            "example": 1
+          },
+          "together_course_code": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "bookclub_customer_number": {
+            "minLength": 1,
+            "type": "string",
+            "description": "북클럽 고객번호",
+            "example": "1234567890"
+          },
+          "bookclub_contract_number": {
+            "minLength": 1,
+            "type": "string",
+            "description": "북클럽 계약번호",
+            "example": "1234567890"
+          },
+          "bookclub_original_contract_number": {
+            "type": "string",
+            "description": "북클럽 원계약번호",
+            "example": "1234567890"
+          },
+          "bookclub_child_member_code": {
+            "type": "string",
+            "description": "북클럽 자녀회원코드",
+            "example": "CHILD12345"
+          },
+          "bookclub_contract_name": {
+            "type": "string",
+            "description": "북클럽 계약명",
+            "example": "홍길동 계약"
+          },
+          "bookclub_child_member_name": {
+            "type": "string",
+            "description": "북클럽 자녀회원명",
+            "example": "홍길동"
+          },
+          "bookclub_contract_target": {
+            "minLength": 1,
+            "type": "string",
+            "description": "본부 타입 (G, M, O)",
+            "example": "M"
+          },
+          "join_classroom_seq": {
+            "minLength": 1,
+            "type": "string",
+            "description": "입회할 슈퍼팟 joinClassroomSeq",
+            "example": 753
+          },
+          "join_lep_contract_number": {
+            "minLength": 1,
+            "type": "string",
+            "description": "입회할 LEP 계약번호",
+            "example": "3018175786",
+            "default": "3018175786"
+          }
+        },
+        "type": "object",
+        "required": [
+          "order_type",
+          "pay_method",
+          "class_seq",
+          "schedule_seq",
+          "base_price",
+          "option_price",
+          "discount_price",
+          "total_price",
+          "use_earned_point",
+          "use_recharged_point",
+          "delivery_amount",
+          "total_payment_amount",
+          "use_bookclub_point",
+          "use_club_mileage",
+          "use_gm_mileage",
+          "use_online_mileage",
+          "use_coupon_price",
+          "coupon_seq",
+          "together_course_code",
+          "bookclub_customer_number",
+          "bookclub_contract_number",
+          "bookclub_original_contract_number",
+          "bookclub_child_member_code",
+          "bookclub_contract_name",
+          "bookclub_child_member_name",
+          "bookclub_contract_target",
+          "join_classroom_seq",
+          "join_lep_contract_number"
+        ]
+      },
+      "ChangeableScheduleSearch": {
+        "properties": {
+          "progressSeq": {
+            "type": "number",
+            "description": "progressSeq",
+            "example": 1
+          },
+          "studyMonth": {
+            "minLength": 1,
+            "type": "string",
+            "description": "스케줄 년월 ex) 202511",
+            "example": "202511"
+          },
+          "studyDegree": {
+            "type": "number",
+            "description": "학습 주차",
+            "example": 3
+          },
+          "dayCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "요일 코드 (DAY1 - 일요일, DAY2 - 월요일, ... DAY7 - 토요일)",
+            "example": "DAY3"
+          },
+          "courseType": {
+            "minLength": 1,
+            "type": "string",
+            "description": "코스 코드 (CT01, CT02)",
+            "example": "CT01"
+          }
+        },
+        "type": "object",
+        "required": [
+          "progressSeq",
+          "studyMonth",
+          "studyDegree",
+          "dayCode",
+          "courseType"
+        ]
+      },
+      "ChangeScheduleRequest": {
+        "properties": {
+          "sapOrderNo": {
+            "minLength": 1,
+            "type": "string",
+            "description": "SAP Order Number, 라이브올 order의 lep_vbeln",
+            "example": "ORDER1"
+          },
+          "fromScheduleDate": {
+            "minLength": 1,
+            "type": "string",
+            "description": "변경 전 스케줄 날짜",
+            "example": "20251118"
+          },
+          "toScheduleDate": {
+            "minLength": 1,
+            "type": "string",
+            "description": "변경 후 스케줄 날짜",
+            "example": "20251119"
+          },
+          "fromClassroomSeq": {
+            "type": "number",
+            "description": "변경 전 classroomSeq",
+            "example": 209783
+          },
+          "toClassroomSeq": {
+            "type": "number",
+            "description": "변경 후 classroomSeq",
+            "example": 209788
+          },
+          "fromProgressSeq": {
+            "type": "number",
+            "description": "변경 전 progressSeq",
+            "example": 1
+          },
+          "toProgressSeq": {
+            "type": "number",
+            "description": "변경 후 progressSeq",
+            "example": 1
+          },
+          "dayCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "요일 코드",
+            "example": "DAY4"
+          },
+          "scheduleType": {
+            "minLength": 1,
+            "type": "string",
+            "description": "스케줄 타입",
+            "example": "OS02"
+          },
+          "fromScheduleSeq": {
+            "type": "number",
+            "description": "변경 전 scheduleSeq",
+            "example": 52725
+          },
+          "courseType": {
+            "minLength": 1,
+            "type": "string",
+            "description": "코스 타입",
+            "example": "CT01"
+          },
+          "scheduleMonth": {
+            "minLength": 1,
+            "type": "string",
+            "description": "스케줄 월",
+            "example": "202511"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sapOrderNo",
+          "fromScheduleDate",
+          "toScheduleDate",
+          "fromClassroomSeq",
+          "toClassroomSeq",
+          "fromProgressSeq",
+          "toProgressSeq",
+          "dayCode",
+          "scheduleType",
+          "fromScheduleSeq",
+          "courseType",
+          "scheduleMonth"
+        ]
+      },
+      "TogetherConfigSearchRequest": {
+        "properties": {
+          "confirmYear": {
+            "minLength": 1,
+            "type": "string",
+            "description": "년도",
+            "example": "2025"
+          },
+          "confirmMonth": {
+            "description": "확정 월",
+            "example": "12"
+          }
+        },
+        "type": "object",
+        "required": [
+          "confirmYear"
+        ]
+      },
+      "TogetherConfigCreateRequest": {
+        "properties": {
+          "confirmYear": {
+            "minLength": 1,
+            "type": "string",
+            "description": "년도",
+            "example": "2025"
+          },
+          "confirmMonth": {
+            "minLength": 1,
+            "type": "string",
+            "description": "확정 월",
+            "example": "12"
+          },
+          "confirmDay": {
+            "minLength": 1,
+            "type": "string",
+            "description": "확정 일",
+            "example": "25"
+          }
+        },
+        "type": "object",
+        "required": [
+          "confirmYear",
+          "confirmMonth",
+          "confirmDay"
+        ]
+      },
+      "TogetherApplyRequest": {
+        "properties": {
+          "school_day_code": {
+            "minLength": 1,
+            "type": "string",
+            "description": "투게더 수업 요일 코드",
+            "example": "DAY2"
+          },
+          "school_hour_code": {
+            "minLength": 1,
+            "type": "string",
+            "description": "투게더 수업 시간 코드",
+            "example": "TD07"
+          },
+          "schedule_seq": {
+            "minLength": 1,
+            "type": "string",
+            "description": "선택한 scheduleSeq"
+          },
+          "progress_code": {
+            "minLength": 1,
+            "type": "string",
+            "description": "progressCode"
+          },
+          "classroom_seq": {
+            "minLength": 1,
+            "type": "string",
+            "description": "대표방 seq"
+          },
+          "class_time": {
+            "minLength": 1,
+            "type": "string",
+            "description": "수업 시작 시간"
+          },
+          "selectedLepContractNumber": {
+            "description": "선택한 LEP 계약번호, 투게더의 경우 MATH 일때만",
+            "example": "3018175786"
+          }
+        },
+        "type": "object",
+        "required": [
+          "school_day_code",
+          "school_hour_code",
+          "schedule_seq",
+          "progress_code",
+          "classroom_seq",
+          "class_time"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT Bearer 토큰을 입력하세요"
+      }
+    }
+  },
+  "info": {
+    "title": "LiveAll API",
+    "version": "1.0.0",
+    "description": "LiveAll 온라인 교육 플랫폼 API 문서"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/admin/auth/kakao": {
+      "post": {
+        "operationId": "TeacherLoginController.kakaoSignup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KakaoRequest"
+              }
+            }
+          },
+          "description": "KakaoRequest",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful response"
+          }
+        },
+        "summary": "어드민 선생님 카카오 로그인",
+        "tags": [
+          "Admin"
+        ],
+        "description": "카카오 정보를 통해 선생님 로그인을 진행한다."
+      }
+    },
+    "/auth/kakao": {
+      "post": {
+        "operationId": "KakaoController.kakaoSignup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KakaoRequest"
+              }
+            }
+          },
+          "description": "KakaoRequest",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful response"
+          }
+        },
+        "summary": "카카오 회원가입",
+        "tags": [
+          "카카오 회원가입"
+        ],
+        "description": "카카오 정보를 통해 회원가입을 진행한다."
+      }
+    },
+    "/admin/calendar": {
+      "get": {
+        "operationId": "AdminCalendarController.getScheduleMonthly",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "start_dt",
+            "schema": {
+              "type": "string",
+              "description": "시작일시 (YYYYMMDD or YYYYMMDDHHmm)",
+              "example": "20250101"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end_dt",
+            "schema": {
+              "type": "string",
+              "description": "종료일시 (YYYYMMDD or YYYYMMDDHHmm)",
+              "example": "20250131"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful response"
+          }
+        },
+        "summary": "관리자 화상 수업방 목록 조회",
+        "tags": [
+          "AdminCalendar"
+        ],
+        "description": "클래스 관리 > 화상방 수업 관리에서 목록 조회할 때 사용"
+      }
+    },
+    "/calendar-weekly": {
+      "get": {
+        "operationId": "CalendarController.getScheduleWeeklyForMember",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "user_seq",
+            "schema": {
+              "type": "string",
+              "description": "사용자 시퀀스 (쿼리스트링)",
+              "example": "12345"
+            }
+          },
+          {
+            "in": "query",
+            "name": "start_dt",
+            "schema": {
+              "type": "string",
+              "description": "시작 날짜/시간 (YYYYMMDD or YYYYMMDDHHmm)",
+              "example": "20250101"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end_dt",
+            "schema": {
+              "type": "string",
+              "description": "종료 날짜/시간 (YYYYMMDD or YYYYMMDDHHmm)",
+              "example": "20250107"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_per_count",
+            "schema": {
+              "type": "string",
+              "description": "페이지당 개수",
+              "example": "10"
+            }
+          },
+          {
+            "in": "query",
+            "name": "current_page",
+            "schema": {
+              "type": "string",
+              "description": "현재 페이지",
+              "example": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful response"
+          }
+        },
+        "summary": "회원 주간 스케줄 조회",
+        "tags": [
+          "Calendar"
+        ],
+        "description": "회원 주간 스케줄 조회"
+      }
+    },
+    "/calendar-monthly": {
+      "get": {
+        "operationId": "CalendarController.getScheduleMonthlyForMember",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "query_month",
+            "schema": {
+              "type": "string",
+              "description": "쿼리로 전달하는 년월(YYYYMM)",
+              "example": "202501"
+            }
+          },
+          {
+            "in": "query",
+            "name": "user_seq",
+            "schema": {
+              "type": "string",
+              "description": "사용자 시퀀스",
+              "example": "12345"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_per_count",
+            "schema": {
+              "type": "string",
+              "description": "페이지당 개수",
+              "example": "10"
+            }
+          },
+          {
+            "in": "query",
+            "name": "current_page",
+            "schema": {
+              "type": "string",
+              "description": "현재 페이지",
+              "example": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful response"
+          }
+        },
+        "summary": "회원 월간 스케줄 조회",
+        "tags": [
+          "Calendar"
+        ],
+        "description": "회원 월간 스케줄 조회"
+      }
+    },
+    "/test": {
+      "get": {
+        "operationId": "TestController.test",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful response"
+          }
+        },
+        "summary": "Test",
+        "tags": [
+          "Test"
+        ]
+      }
+    },
+    "/smartall/memberShipInfos": {
+      "get": {
+        "operationId": "SmartAllMemberInfoController.getMemberInfo",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "classSeq",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SmartAllMemberShipInfoResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "스마트올 멤버쉽 리스트 조회",
+        "tags": [
+          "SmartAll"
+        ],
+        "description": "스마트올 멤버쉽 리스트 조회를 조회함"
+      }
+    },
+    "/superpot/classes/{classSeq}/apply": {
+      "post": {
+        "operationId": "SuperpotClassApplyController.applyClass",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "classSeq",
+            "required": true,
+            "schema": {
+              "pattern": "[^\\/#\\?]+?",
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClassApplyRequest"
+              }
+            }
+          },
+          "description": "ClassApplyRequest",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassApplyDataResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "슈퍼팟 지원서 작성",
+        "tags": [
+          "Superpot"
+        ],
+        "description": "슈퍼팟 지원서 작성 후, 오더 생성에 활용됨"
+      }
+    },
+    "/superpot/courseInfos": {
+      "get": {
+        "operationId": "SuperpotCourseInfoController.getCourseInfos",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "courseCode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupertpotCourseInfoResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "슈퍼팟 레벨 조회",
+        "tags": [
+          "Superpot"
+        ],
+        "description": "과목 코드를 기반으로 슈퍼팟 레벨 정보를 조회합니다"
+      }
+    },
+    "/superpot/joinInfos": {
+      "get": {
+        "operationId": "SuperpotJoinInfoController.getJoinInfos",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "kunnr",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "classCode",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string",
+              "description": "클래스코드",
+              "example": "PHONICS",
+              "default": "PHONICS"
+            }
+          },
+          {
+            "in": "query",
+            "name": "levelCode",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "레벨코드",
+              "example": "PHONICS1",
+              "default": "PHONICS1"
+            }
+          },
+          {
+            "in": "query",
+            "name": "stageCode",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "단계코드",
+              "example": "1",
+              "default": "1"
+            }
+          },
+          {
+            "in": "query",
+            "name": "day",
+            "required": true,
+            "schema": {
+              "maximum": 5,
+              "type": "number",
+              "minimum": 1,
+              "description": "요일 지정, 월: 1 화: 2 수: 3 목: 4 금: 5",
+              "example": "1",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JoinInfoResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "슈퍼팟 입회 정원 조회",
+        "tags": [
+          "Superpot"
+        ],
+        "description": "슈퍼팟 입회 정원 조회합니다"
+      }
+    },
+    "/superpot/memberShipInfos": {
+      "get": {
+        "operationId": "SuperpotMemberInfoController.getMemberInfo",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "classSeq",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MemberShipInfoResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "슈퍼팟 멤버쉽 입회 가능 계약 리스트 조회",
+        "tags": [
+          "Superpot"
+        ],
+        "description": "슈퍼팟 멤버쉽 입회 가능 계약 리스트 조회를 조회함"
+      }
+    },
+    "/superpot/orders": {
+      "post": {
+        "operationId": "SuperpotOrderController.createOrder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuperpotCreateOrderRequest"
+              }
+            }
+          },
+          "description": "SuperpotCreateOrderRequest",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful response"
+          }
+        },
+        "summary": "슈퍼팟 클래스 오더 생성",
+        "tags": [
+          "Superpot"
+        ],
+        "description": "오더 정보를 활용해서 클래스 오더를 생성 후 결제에 활용됨"
+      }
+    },
+    "/superpot/orders/payment": {
+      "post": {
+        "operationId": "SuperpotOrderController.payOrder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuperpotPaymentRequest"
+              }
+            }
+          },
+          "description": "SuperpotPaymentRequest",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful response"
+          }
+        },
+        "summary": "슈퍼팟 클래스 결제 처리",
+        "tags": [
+          "Superpot"
+        ],
+        "description": "슈퍼팟 클래스 결제 처리 후, ELEON, LEP에 입회 정보 전송"
+      }
+    },
+    "/superpot/orders/{order_seq}/payment-cancel": {
+      "delete": {
+        "operationId": "SuperpotOrderController.cancelOrder",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_seq",
+            "required": true,
+            "schema": {
+              "pattern": "[^\\/#\\?]+?",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful response"
+          }
+        },
+        "summary": "슈퍼팟 클래스 결제 취소",
+        "tags": [
+          "Superpot"
+        ],
+        "description": "슈퍼팟 클래스 결제 취소 후, ELEON, LEP에 입회 취소 정보 전송"
+      }
+    },
+    "/superpot/changeableSchedules": {
+      "get": {
+        "operationId": "SuperpotScheduleController.getChangeProgressSchedule",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "progressSeq",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "description": "progressSeq",
+              "example": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "studyMonth",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string",
+              "description": "스케줄 년월 ex) 202511",
+              "example": "202511"
+            }
+          },
+          {
+            "in": "query",
+            "name": "studyDegree",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "description": "학습 주차",
+              "example": 3
+            }
+          },
+          {
+            "in": "query",
+            "name": "dayCode",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string",
+              "description": "요일 코드 (DAY1 - 일요일, DAY2 - 월요일, ... DAY7 - 토요일)",
+              "example": "DAY3"
+            }
+          },
+          {
+            "in": "query",
+            "name": "courseType",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string",
+              "description": "코스 코드 (CT01, CT02)",
+              "example": "CT01"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeableScheduleResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "슈퍼팟 변경 가능 스케줄 조회",
+        "tags": [
+          "Superpot"
+        ],
+        "description": "슈퍼팟 변경 가능 스케줄 조회"
+      }
+    },
+    "/superpot/schedule/change": {
+      "post": {
+        "operationId": "SuperpotScheduleController.setScheduleChange",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeScheduleRequest"
+              }
+            }
+          },
+          "description": "ChangeScheduleRequest",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful response"
+          }
+        },
+        "summary": "슈퍼팟 스케줄 변경",
+        "tags": [
+          "Superpot"
+        ],
+        "description": "슈퍼팟 스케줄 변경"
+      }
+    },
+    "/togetherConfig": {
+      "get": {
+        "operationId": "TogetherConfigController.find",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "confirmYear",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string",
+              "description": "년도",
+              "example": "2025"
+            }
+          },
+          {
+            "in": "query",
+            "name": "confirmMonth",
+            "required": false,
+            "schema": {
+              "description": "확정 월",
+              "example": "12"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful response"
+          }
+        },
+        "summary": "투게더 확정일 조회",
+        "tags": [
+          "투게더 확정일 관리"
+        ],
+        "description": "투게더 확정일을 조회합니다."
+      }
+    },
+    "/togetherConfig/create": {
+      "post": {
+        "operationId": "TogetherConfigController.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TogetherConfigCreateRequest"
+              }
+            }
+          },
+          "description": "TogetherConfigCreateRequest",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful response"
+          }
+        },
+        "summary": "투게더 확정일 등록",
+        "tags": [
+          "투게더 확정일 관리"
+        ],
+        "description": "투게더 확정일을 등록합니다."
+      }
+    },
+    "/togetherConfig/modify": {
+      "post": {
+        "operationId": "TogetherConfigController.update",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TogetherConfigCreateRequest"
+              }
+            }
+          },
+          "description": "TogetherConfigCreateRequest",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful response"
+          }
+        },
+        "summary": "투게더 확정일 수정",
+        "tags": [
+          "투게더 확정일 관리"
+        ],
+        "description": "투게더 확정일을 수정합니다."
+      }
+    },
+    "/together/classes/{classSeq}/apply": {
+      "post": {
+        "operationId": "TogetherClassApplyController.apply",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "classSeq",
+            "required": true,
+            "schema": {
+              "pattern": "[^\\/#\\?]+?",
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TogetherApplyRequest"
+              }
+            }
+          },
+          "description": "TogetherApplyRequest",
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful response"
+          }
+        },
+        "summary": "투게더 클래스 수업신청",
+        "tags": [
+          "투게더"
+        ],
+        "description": "투게더 클래스 수업신청"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "/v1/api",
+      "description": "API 서버"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ]
+}
