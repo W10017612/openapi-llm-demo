@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "chat": "node chat.js",
-    "server": "node server.js"
+    "chat": "node --no-deprecation chat.js",
+    "server": "node --no-deprecation server.js"
   },
   "keywords": [],
   "author": "",
@@ -14,7 +14,7 @@
     "@samchon/openapi": "^6.0.1",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
-    "openai": "^4.104.0",
+    "openai": "^6.27.0",
     "swagger-jsdoc": "^6.2.8"
   }
 }
